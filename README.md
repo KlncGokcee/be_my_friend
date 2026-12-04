@@ -1,16 +1,63 @@
-# React + Vite
+# Be My Friend 🎓
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**A student-centric social platform for planning campus activities and meeting peers safely.**
 
-Currently, two official plugins are available:
+Be My Friend lets university students create and join campus events, and is limited to verified students: only university e-mail addresses (`@ogr.ktu.edu.tr`, `@ktu.edu.tr`) can register.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- **Verified student sign-up** – registration is restricted to KTU e-mail domains
+- **Secure authentication** – passwords are hashed with **bcrypt** before they are stored
+- **Event management** – create events with title, category, capacity, end date and description
+- **Live event feed** – only events that have not expired are listed, newest first
+- **Profile page** and responsive UI built with React + Tailwind CSS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠 Tech Stack
 
-## Expanding the ESLint configuration
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Node.js, Express 5, REST API |
+| Database | PostgreSQL (Neon), `pg` |
+| Security | bcrypt password hashing, e-mail domain validation, parameterized SQL queries |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📁 Project Structure
+
+```
+be_my_friend/
+├── frontend/   # React + Vite + Tailwind UI (Login, Register, Main page, Events, Profile)
+├── backend/    # Express server and API routes (auth, events, profile, notifications)
+└── database/   # PostgreSQL schema
+```
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register with a university e-mail |
+| POST | `/api/auth/login` | Log in |
+| POST | `/api/etkinlikler/olustur` | Create a new event |
+| GET | `/api/etkinlikler/hepsi` | List all active events |
+
+## 🚀 Getting Started
+
+**Backend**
+```bash
+cd backend
+npm install
+# create a .env file containing: DATABASE_URL=<your PostgreSQL connection string>
+node server.js          # runs on http://localhost:5000
+```
+
+**Frontend**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+**Database**: run `database/shema.sql` on your PostgreSQL instance.
+
+## 👥 Team
+
+Developed as a Software Engineering course project by [Gökçe Kılınç](https://github.com/KlncGokcee) and [Selim Kırım](https://github.com/Selimkirim).
